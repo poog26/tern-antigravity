@@ -69,7 +69,11 @@ Keep the checkout available while Tern runs. After editing, run `tern plugin rel
 
 This community project is not affiliated with or endorsed by Google or the Tern developers.
 
-## Icon attribution
+## License
+
+The plugin is available under the [MIT License](LICENSE).
+
+### Icon attribution
 
 `assets/antigravity.svg` comes from [Lobe Icons](https://github.com/lobehub/lobe-icons). The following MIT license applies to that asset only:
 
