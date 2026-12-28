@@ -1,0 +1,21 @@
+tern.d.luau
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.gemini/
+*.pem
+*.key
+*.pfx
+
+# Local ACP captures and test output
+*.jsonl
+*.har
+/captures/
+/recordings/
+/test-output/

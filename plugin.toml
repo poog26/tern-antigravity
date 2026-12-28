@@ -1,0 +1,15 @@
+schema = 1
+id = "antigravity"
+name = "Antigravity"
+version = "1.0.0"
+description = "Native Tern chat interface for Google Antigravity over ACP — streaming Markdown, thinking, tool cards & diffs, inline permissions, model/thinking/mode controls, @file context, and session history."
+icon = "provider-google-antigravity"
+host = "host.luau"
+window = "window.luau"
+styles = ["style.css"]
+
+[[blocks]]
+id = "chat"
+title = "Antigravity"
+icon = "provider-google-antigravity"
+palette = true

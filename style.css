@@ -1,0 +1,897 @@
+/* Tern Antigravity Plugin — Polished Light & Dark Theme Styles */
+
+/* Color-blind diff mode: blue additions instead of green (`agy.cb-diffs` lives on `.sf-main` itself!) */
+[data-surface="plugin.antigravity.chat"][data-role~="agy.cb-diffs"] {
+	--ok: #3b82f6;
+	--diff-add: #3b82f6;
+	--diff-add-bg: rgb(59 130 246 / 14%);
+}
+
+/* Compact tool card density */
+[data-surface="plugin.antigravity.chat"][data-role~="agy.compact-tools"] .sf-tool {
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+/* User bubble inline image thumbnails */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.user.imgs"] {
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.user.img"] {
+	max-width: 260px;
+	max-height: 170px;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid var(--l2);
+}
+
+/* Welcome: recent sessions under OMP's lockup + tip */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.welcome.recent"] {
+	width: 100%;
+	max-width: 560px;
+	margin: 14px auto 0;
+	gap: 2px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.welcome.recent_row"] {
+	gap: 8px;
+	padding: 3px 8px;
+	border-radius: 6px;
+	font: 12.5px/1.45 var(--sans);
+	color: var(--t3);
+	cursor: pointer;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.welcome.recent_row"]:hover {
+	background: var(--l1);
+	color: var(--t1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.welcome.recent_row"]:focus-visible,
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.nav_item"]:focus-visible,
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.fly_opt"]:focus-visible,
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.tab"]:focus-visible,
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.row"]:focus-visible {
+	outline: 2px solid var(--accent, #8b5cf6);
+	outline-offset: -1px;
+}
+
+/* OMP's lockup clips at 52px for "omp"; "antigravity" has descenders, so let it breathe. */
+[data-surface="plugin.antigravity.chat"] [data-role="omp.welcome.lockup"] {
+	height: auto;
+	overflow: visible;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="omp.welcome.mark"] {
+	gap: 6px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="omp.welcome.wordmark"] {
+	line-height: 1.12;
+	overflow: visible;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="omp.welcome.logo"].sf-image img {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-card[data-role="agy.plan"] {
+	margin-top: 4px;
+}
+
+/* ============================================================================
+   Composer Dock, Shapes, Recovery Banner, Ambient Glow & Context Hairline
+   ============================================================================ */
+
+/* Mid-conversation disconnected / auth / error recovery banner */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.dock.banner"] {
+	width: min(740px, calc(100% - 24px));
+	margin: 0 auto 8px;
+	padding: 9px 12px;
+	border-radius: 10px;
+	border: 1px solid var(--l2);
+	background: light-dark(rgb(0 0 0 / 3%), rgb(255 255 255 / 4%));
+	gap: 12px;
+}
+
+/* Composer shape variants */
+[data-surface="plugin.antigravity.chat"] .sf-col[data-role~="agy.editor.docked"] {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: inset 0 1px 0 var(--l2);
+	padding: 10px 16px 12px;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-col[data-role~="agy.editor.minimal"] {
+	margin: 0 12px 8px;
+	border-radius: 10px;
+	box-shadow: inset 0 0 0 1px var(--l2);
+	background: var(--bg, light-dark(rgb(255 255 255 / 88%), rgb(20 23 30 / 88%)));
+}
+
+/* Click-outside backdrop scrim for ALL modal overlays — `[data-role="agy.layer"]` is on the `.sf-region` itself! */
+[data-surface="plugin.antigravity.chat"][data-role="agy.layer"] {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+[data-surface="plugin.antigravity.chat"][data-role="agy.layer"] > [data-role="agy.ov.backdrop"] {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: auto;
+	background: var(--modal-dim, rgb(0 0 0 / 45%));
+}
+
+[data-surface="plugin.antigravity.chat"][data-role="agy.layer"] > .sf-overlay {
+	z-index: 2;
+	pointer-events: none;
+}
+
+[data-surface="plugin.antigravity.chat"][data-role="agy.layer"] > .sf-overlay > .sf-ov-dim {
+	display: none;
+}
+
+[data-surface="plugin.antigravity.chat"][data-role="agy.layer"] > .sf-overlay > .sf-ov-card {
+	pointer-events: auto;
+}
+
+/* Autocomplete & Permission cards (centered to match floating composer & clear the hairline meter) */
+[data-surface="plugin.antigravity.chat"] .sf-card[data-role="agy.ac.popup"],
+[data-surface="plugin.antigravity.chat"] .sf-card[data-role="omp.overlay.permission"] {
+	width: min(740px, calc(100% - 24px));
+	margin: 0 auto 10px;
+	border-radius: 12px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.perm.actions"] {
+	gap: 6px;
+	margin-top: 4px;
+}
+
+/* ============================================================================
+   Context & Equivalent Cost Breakdown Modal (OMP-inspired)
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.hero"] {
+	gap: 10px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.big"] {
+	font-size: 26px;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.bar"] {
+	margin: 4px 0 8px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.list"] {
+	flex: none;
+	gap: 0;
+	border-radius: 10px;
+	border: 1px solid var(--l2);
+	overflow: hidden;
+	background: light-dark(rgb(0 0 0 / 1.5%), rgb(255 255 255 / 2.5%));
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.row"] {
+	padding: 8px 14px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.row"]:last-child {
+	border-bottom: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.lbl"] {
+	gap: 9px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.indent"] {
+	padding-left: 18px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw"] {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	border-radius: 2px;
+	flex: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_accent"] { background: var(--accent, #8b5cf6); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_muted"]  { background: var(--t3, #888); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_ok"]     { background: var(--ok, #22c55e); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_warn"]   { background: var(--warn, #f59e0b); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_info"]   { background: var(--info, var(--sf-info, #3b82f6)); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_text"]   { background: var(--t1, currentColor); }
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_buffer"] {
+	background: repeating-linear-gradient(45deg, var(--warn, #f59e0b), var(--warn, #f59e0b) 2px, transparent 2px, transparent 4px);
+}
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ctx.sw_free"]   {
+	background: transparent;
+	border: 1px solid var(--t3, #888);
+	box-sizing: border-box;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.cost"] {
+	padding: 10px 14px;
+	border-radius: 10px;
+	border: 1px solid var(--l2);
+	background: light-dark(rgb(0 0 0 / 2%), rgb(255 255 255 / 3%));
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ctx.cost_val"] {
+	font-size: 15px;
+}
+
+/* ============================================================================
+   Two-Pane Antigravity Settings Modal + Flyover Choice Menus
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.pf.overlay"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.pf.overlay"] > .sf-ov-card {
+	margin: auto;
+	width: min(940px, calc(100% - 36px));
+	height: min(680px, calc(100% - 36px));
+	max-width: 940px;
+	max-height: calc(100% - 36px);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.pf.overlay"] > .sf-ov-card > .sf-ov-body {
+	padding: 0;
+	gap: 0;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.shell"] {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	gap: 0;
+	align-items: stretch;
+	overflow: hidden;
+}
+
+/* Left Sidebar (scales cleanly in narrow split panes) */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.sidebar"] {
+	flex: 0 1 clamp(165px, 27%, 228px);
+	width: clamp(165px, 27%, 228px);
+	min-width: 155px;
+	padding: 16px 12px;
+	gap: 4px;
+	border-right: 1px solid var(--l1);
+	background: light-dark(rgb(0 0 0 / 2.5%), rgb(255 255 255 / 2.5%));
+	overflow-y: auto;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.brand"] {
+	gap: 9px;
+	padding: 2px 6px 10px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.brand_ico"] {
+	width: 20px;
+	height: 20px;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.brand_ico"] .ico {
+	width: 20px;
+	height: 20px;
+}
+
+/* Single crisp search pill (kills inner .sf-editor double border!) */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.search"] {
+	margin-bottom: 10px;
+	padding: 4px 11px;
+	gap: 7px;
+	border-radius: 999px;
+	border: 1px solid var(--l2);
+	background: light-dark(rgb(0 0 0 / 2.5%), rgb(255 255 255 / 4%));
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.search"] .sf-editor,
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.search"] .sf-editor.focused {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.nav_sec"] {
+	padding: 12px 10px 4px;
+	font-size: 11px;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.nav_item"] {
+	padding: 7px 10px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 0.14s var(--ease);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.nav_item"]:hover {
+	background: var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.nav_on"] {
+	background: light-dark(rgb(from var(--accent) r g b / 12%), rgb(from var(--accent) r g b / 18%));
+}
+
+/* Right Main Content Pane */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.main"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	padding: 20px 26px 28px;
+	gap: 18px;
+	overflow-y: auto;
+}
+
+/* Deferred Apply & Reconnect banner */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.reconn"] {
+	flex: none;
+	padding: 10px 14px;
+	border-radius: 10px;
+	border: 1px solid color-mix(in srgb, var(--warn, #f59e0b) 35%, transparent);
+	background: color-mix(in srgb, var(--warn, #f59e0b) 10%, transparent);
+	gap: 12px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.head"] {
+	flex: none;
+	gap: 12px;
+	padding-bottom: 2px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.eyebrow"] {
+	font-size: 11.5px;
+	letter-spacing: 0.02em;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.title"] {
+	font-size: 20px;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+/* Grouped Setting Cards (`flex: none` prevents Flexbox shrinking & clipping under overflow: hidden) */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.group"] {
+	flex: none;
+	gap: 6px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.group_head"] {
+	font-size: 12px;
+	padding-left: 2px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.card"] {
+	flex: none;
+	border-radius: 12px;
+	border: 1px solid var(--l2);
+	background: light-dark(rgb(0 0 0 / 1.8%), rgb(255 255 255 / 3%));
+	gap: 0;
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.pad"] {
+	padding: 14px 16px;
+	gap: 12px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.row"] {
+	padding: 12px 16px;
+	gap: 16px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.row"]:last-child {
+	border-bottom: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.row_text"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	gap: 2px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.row_ctl"] {
+	flex: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.pill"] {
+	border-radius: 999px;
+	padding-left: 11px;
+	padding-right: 11px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.pill_open"] {
+	border-color: var(--accent, #8b5cf6);
+}
+
+/* Flyover Choice Popover inside Settings */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_wrap"] {
+	position: absolute;
+	inset: 0;
+	z-index: 40;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_scrim"] {
+	position: absolute;
+	inset: 0;
+	background: light-dark(rgb(0 0 0 / 26%), rgb(0 0 0 / 58%));
+	cursor: default;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_card"] {
+	position: relative;
+	z-index: 2;
+	width: min(460px, 100%);
+	max-height: min(460px, calc(100% - 24px));
+	border-radius: 14px;
+	border: 1px solid var(--l2);
+	background: var(--bg-elev, var(--surface, var(--bg, light-dark(#ffffff, #191d26))));
+	box-shadow: 0 24px 60px -10px rgb(0 0 0 / 62%);
+	overflow: hidden;
+	gap: 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_head"] {
+	padding: 12px 14px 10px 16px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_list"] {
+	padding: 6px;
+	gap: 2px;
+	overflow-y: auto;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.fly_opt"] {
+	padding: 9px 12px;
+	border-radius: 9px;
+	cursor: pointer;
+	gap: 12px;
+	transition: background-color 0.12s var(--ease);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.fly_opt"]:hover,
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.fly_sel"] {
+	background: var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.pf.fly_on"] {
+	background: color-mix(in srgb, var(--accent, #8b5cf6) 14%, transparent);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.pf.fly_text"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	gap: 2px;
+}
+
+/* ============================================================================
+   Centered OMP Working & Queue Strips
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] [data-role="omp.queue"] {
+	width: min(740px, calc(100% - 24px));
+	margin: 0 auto 14px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="omp.queue.item"] {
+	padding: 6px 10px;
+	border-radius: 10px;
+	border: 1px solid var(--l2);
+	background: light-dark(rgb(0 0 0 / 2%), rgb(255 255 255 / 3%));
+	gap: 8px;
+}
+
+/* ============================================================================
+   2-Pane OMP-Style Grouped `/sessions` Browser Modal
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.ses.overlay"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.ses.overlay"] > .sf-ov-card {
+	margin: auto;
+	width: min(940px, calc(100% - 36px));
+	height: min(620px, calc(100% - 36px));
+	max-width: 940px;
+	max-height: calc(100% - 36px);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] .sf-overlay[data-role="agy.ses.overlay"] > .sf-ov-card > .sf-ov-body {
+	padding: 0;
+	gap: 0;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.shell"] {
+	flex: 1 1 auto;
+	min-height: 0;
+	gap: 0;
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.head"] {
+	flex: none;
+	min-height: 46px;
+	padding: 6px 12px 6px 16px;
+	gap: 10px;
+	flex-wrap: wrap;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.brand"] {
+	flex: none;
+	gap: 8px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.search"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 4px 8px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.search"] .sf-editor,
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.search"] .sf-editor.focused {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.top_r"] {
+	flex: none;
+	gap: 6px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.tab"] {
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	cursor: pointer;
+	transition: background-color 0.12s var(--ease);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.tab"]:hover {
+	background: var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.tab_on"] {
+	background: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 12%));
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.body"] {
+	flex: 1 1 auto;
+	min-height: 0;
+	gap: 0;
+	align-items: stretch;
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.left"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	padding: 10px 12px 14px;
+	gap: 3px;
+	border-right: 1px solid var(--l1);
+	overflow-y: auto;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.group"] {
+	padding: 10px 8px 4px;
+	font-size: 11px;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.row"] {
+	padding: 8px 10px;
+	gap: 10px;
+	border-radius: 9px;
+	cursor: pointer;
+	transition: background-color 0.12s var(--ease);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.row"]:hover {
+	background: var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role~="agy.ses.row_sel"] {
+	background: light-dark(rgb(0 0 0 / 7.5%), rgb(255 255 255 / 10%));
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.rtext"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	gap: 2px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.rtime"] {
+	flex: none;
+	gap: 6px;
+	font-size: 11px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.empty"] {
+	padding: 24px 12px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.more"] {
+	padding: 8px 0 4px;
+}
+
+/* Right Preview Pane (scales gracefully in narrow split panes) */
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.right"] {
+	flex: 0 1 clamp(210px, 37%, 330px);
+	width: clamp(210px, 37%, 330px);
+	min-width: 195px;
+	min-height: 0;
+	padding: 18px 18px 14px;
+	gap: 12px;
+	justify-content: space-between;
+	background: light-dark(rgb(0 0 0 / 1.5%), rgb(255 255 255 / 1.5%));
+	overflow: hidden;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.insp_body"] {
+	flex: 1 1 auto;
+	min-height: 0;
+	gap: 12px;
+	overflow-y: auto;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.insp_head"] {
+	gap: 3px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.insp_title"] {
+	font-size: 16px;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.badges"] {
+	gap: 5px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.specs"] {
+	gap: 6px;
+	padding: 8px 0;
+	border-top: 1px solid var(--l1);
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.kv"] {
+	font-size: 12px;
+	gap: 10px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.kv"] > :first-child {
+	flex: none;
+	white-space: nowrap;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.kv"] > :last-child {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.psec"] {
+	gap: 4px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.quote"] {
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px solid var(--l1);
+	background: light-dark(rgb(0 0 0 / 2%), rgb(255 255 255 / 3%));
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.ses.foot"] {
+	flex: none;
+	padding-top: 10px;
+	border-top: 1px solid var(--l1);
+	gap: 8px;
+}
+
+/* ============================================================================
+   Rich Plan Approval Card (`agy.plan.*`)
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.plan.meter"] {
+	margin-bottom: 6px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.plan.steps"] {
+	gap: 5px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.plan.row"] {
+	gap: 8px;
+	padding: 2px 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.plan.foot"] {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--l1);
+	gap: 6px;
+}
+
+/* ============================================================================
+   OMP-style `/info` & `/usage` Dashboard (`agy.info.*`)
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.grid"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+	gap: 12px;
+	align-items: stretch;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.card"] {
+	padding: 14px 16px;
+	border-radius: 12px;
+	border: 1px solid var(--l1);
+	background: light-dark(rgb(0 0 0 / 2%), rgb(255 255 255 / 2.5%));
+	gap: 8px;
+	min-width: 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.card_head"] {
+	padding-bottom: 8px;
+	margin-bottom: 2px;
+	border-bottom: 1px solid var(--l1);
+	gap: 8px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.kv"] {
+	font-size: 12px;
+	gap: 10px;
+	min-height: 22px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.kv"] > :first-child {
+	flex: none;
+	white-space: nowrap;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.kv"] > :last-child {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.inline"] {
+	gap: 4px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.info.meter_wrap"] {
+	gap: 6px;
+	padding: 4px 0 6px;
+	font-size: 12px;
+}
+
+/* ============================================================================
+   OMP-style `/hotkeys` & Help Modal (`agy.hk.*`)
+   ============================================================================ */
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.grid"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+	gap: 12px;
+	align-items: stretch;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.stack"] {
+	gap: 12px;
+	min-width: 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.card"] {
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid var(--l1);
+	background: light-dark(rgb(0 0 0 / 2%), rgb(255 255 255 / 2.5%));
+	gap: 6px;
+	min-width: 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.gtitle"] {
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	padding-bottom: 4px;
+	margin-bottom: 2px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.row"] {
+	font-size: 12px;
+	gap: 10px;
+	padding: 2px 0;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.row"] > :first-child {
+	flex: none;
+	white-space: nowrap;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.row"] > :last-child {
+	text-align: right;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.cmds"] {
+	gap: 3px;
+	max-height: 185px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.cmd_row"] {
+	font-size: 12px;
+	gap: 12px;
+	padding: 3px 6px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+[data-surface="plugin.antigravity.chat"] [data-role="agy.hk.cmd_row"]:hover {
+	background: var(--l1);
+}
